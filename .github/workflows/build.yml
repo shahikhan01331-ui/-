@@ -30,8 +30,10 @@ jobs:
                       "ar": a["text"],
                       "bn": bn[s_idx]["ayahs"][a_idx]["text"]
                   })
-          with open("app/src/main/assets/quran_full.json", "w", encoding="utf-8") as out:
+          with open("app/src/main/assets/quran_data.js", "w", encoding="utf-8") as out:
+              out.write("window.OFFLINE_QURAN_DATA = ")
               json.dump(juz_map, out, ensure_ascii=False, separators=(",", ":"))
+              out.write(";")
           '
 
       - name: Set up JDK 17
