@@ -261,6 +261,7 @@
     </div>
   </div>
 
+  <script src="quran_data.js"></script>
   <script>
     const juzSelect = document.getElementById("juzSelect");
     const reciterSelect = document.getElementById("reciterSelect");
@@ -276,7 +277,7 @@
     const premiumBtn = document.getElementById("premiumBtn");
 
     let isPremium = localStorage.getItem("mashq_premium") === "true";
-    let fullQuranData = null;
+    let fullQuranData = window.OFFLINE_QURAN_DATA || null;
     let ayahs = [];
     let currentIdx = -1;
     let currentRepeatCount = 0;
@@ -304,12 +305,10 @@
       return String(num).padStart(3, "0");
     }
 
-    async function initOfflineQuran() {
-      try {
-        const res = await fetch("quran_full.json");
-        fullQuranData = await res.json();
+    function initOfflineQuran() {
+      if (fullQuranData) {
         showJuz(1);
-      } catch (e) {
+      } else {
         ayahList.innerHTML = `<div class="loader">অফলাইন ফাইল লোড করতে সমস্যা হয়েছে।</div>`;
       }
     }
