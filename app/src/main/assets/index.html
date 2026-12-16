@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>নূরুল মশক — কোরআন, কায়েদা ও আম্মাপারা</title>
+  <title>নূরুল মশক</title>
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --emerald: #0b462b;
-      --emerald-soft: #e9f3ee;
+      --emerald-soft: #e8f3ed;
       --gold: #c99e2e;
       --gold-soft: #fbf5e4;
-      --bg: #f7f5ef;
+      --bg: #f6f4ee;
       --surface: #ffffff;
       --text: #18221d;
-      --sub: #5c6b63;
-      --line: #e6dfd0;
+      --sub: #596860;
+      --line: #e4ddcd;
       --ar-size: 30px;
     }
 
     body.dark {
-      --bg: #0d1511;
+      --bg: #0c1410;
       --surface: #15211b;
       --emerald-soft: #1d3127;
       --gold-soft: #262214;
@@ -41,30 +41,40 @@
     .top-bar {
       background: linear-gradient(160deg, #072e1c, var(--emerald));
       color: #fff;
-      padding: 18px 16px 26px;
+      padding: 18px 16px 28px;
       border-bottom-left-radius: 26px;
       border-bottom-right-radius: 26px;
     }
     .top-row {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
-    .brand-title {
-      margin: 0;
-      font-size: 21px;
-      font-weight: 700;
-    }
-    .brand-sub {
-      margin: 2px 0 0;
+    .brand-title { margin: 0; font-size: 21px; font-weight: 700; }
+    .brand-sub { margin: 2px 0 0; font-size: 12px; color: #cfe4d9; }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-family: inherit;
       font-size: 12px;
-      color: #cfe4d9;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+      font-weight: 600;
     }
     .pill-gold {
-      background: linear-gradient(135deg, #e2bc4b, #c59624);
+      background: linear-gradient(135deg, #e5c04f, #c39322);
       color: #131c17;
       border: none;
       border-radius: 999px;
@@ -72,40 +82,48 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
     }
 
     .wrap {
-      max-width: 760px;
+      max-width: 780px;
       width: 94%;
       margin: 0 auto;
     }
 
-    .section-grid {
+    /* প্রথম পৃষ্ঠা: হোম গ্রিড */
+    .home-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
       margin-top: -16px;
-      margin-bottom: 12px;
     }
-    .sec-card {
+    .home-card {
       background: var(--surface);
       border: 1.5px solid var(--line);
-      border-radius: 16px;
-      padding: 11px 8px;
+      border-radius: 18px;
+      padding: 18px 14px;
       text-align: center;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-      transition: 0.15s;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+      transition: transform 0.15s, border-color 0.15s;
     }
-    .sec-card.active {
-      border-color: var(--emerald);
-      background: var(--emerald-soft);
-    }
-    .sec-icon { font-size: 18px; display: block; margin-bottom: 2px; }
-    .sec-name { font-size: 13.5px; font-weight: 700; display: block; }
-    .sec-hint { font-size: 10.5px; color: var(--sub); display: block; }
+    .home-card:active { transform: scale(0.98); }
+    .home-card:hover { border-color: var(--gold); }
+    .home-card.wide { grid-column: span 2; }
+    .home-icon { font-size: 24px; display: block; margin-bottom: 6px; }
+    .home-name { font-size: 16px; font-weight: 700; display: block; }
+    .home-desc { font-size: 12px; color: var(--sub); display: block; margin-top: 3px; }
 
+    /* ভেতরের পৃষ্ঠার হেডার ও কন্ট্রোল */
+    .inner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: -14px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
     .toolbar {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -125,14 +143,8 @@
       padding-top: 8px;
       border-top: 1px solid var(--line);
     }
-    .group {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    select, .chip {
+    .group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    select {
       border: 1px solid var(--line);
       background: var(--bg);
       color: var(--text);
@@ -140,29 +152,30 @@
       padding: 6px 10px;
       font-family: inherit;
       font-size: 12.5px;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--emerald);
-      color: #fff;
-      border-color: var(--emerald);
-      font-weight: 600;
     }
 
     .mashq-tools { display: none; }
     body.mashq-active .mashq-tools { display: flex; }
 
-    /* সাধারণ কোরআন মুসহাফ পাতা */
-    .mushaf-sheet {
+    /* হাফেজি কোরআন শরীফের পাতা */
+    .hafizi-frame {
       background: var(--surface);
-      border: 1.5px solid var(--gold);
+      border: 2px solid var(--gold);
       border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      padding: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
     }
-    .sheet-head {
+    .hafizi-inner {
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .hafizi-header {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       font-size: 12px;
       font-weight: 700;
       color: var(--emerald);
@@ -170,55 +183,66 @@
       margin-bottom: 10px;
       border-bottom: 1px solid var(--line);
     }
-    body.dark .sheet-head { color: #e8c55a; }
+    body.dark .hafizi-header { color: #e8c55a; }
 
-    .bismillah-box {
+    .bismillah-standalone {
       text-align: center;
       font-family: 'Amiri Quran', serif;
-      font-size: 26px;
+      font-size: 27px;
       color: var(--emerald);
       background: var(--gold-soft);
+      border: 1px solid var(--gold);
       border-radius: 12px;
-      padding: 6px 10px;
+      padding: 8px 12px;
       margin-bottom: 12px;
+      cursor: pointer;
     }
-    body.dark .bismillah-box { color: #f2cf66; }
+    body.dark .bismillah-standalone { color: #f2cf66; }
 
-    .mushaf-body {
+    .hafizi-verses {
       font-family: 'Amiri Quran', serif;
       font-size: var(--ar-size);
-      line-height: 2.3;
+      line-height: 2.35;
       text-align: justify;
       text-align-last: right;
       direction: rtl;
     }
-    .ayah-inline {
+    .verse-span {
       cursor: pointer;
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 1px 2px;
     }
-    .ayah-inline.active {
+    .verse-span.active {
       background: var(--gold-soft);
       outline: 1px solid var(--gold);
     }
-    .num-circle {
+    .mark-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 5px;
-      margin: 0 3px;
-      border-radius: 50%;
       font-family: 'Hind Siliguri', sans-serif;
       font-size: 11px;
       font-weight: 700;
+      padding: 1px 6px;
+      margin: 0 3px;
+      border-radius: 999px;
       background: var(--emerald-soft);
       color: var(--emerald);
       border: 1px solid var(--gold);
     }
+    .sajdah-tag {
+      display: inline-block;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      background: #8a1c1c;
+      color: #fff;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin: 0 4px;
+    }
 
-    .sheet-foot {
+    .hafizi-footer {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -228,13 +252,10 @@
       font-size: 12px;
       font-weight: 700;
     }
-    .sheet-foot input[type="range"] {
-      flex: 1;
-      accent-color: var(--emerald);
-    }
+    .hafizi-footer input[type="range"] { flex: 1; accent-color: var(--emerald); }
 
     /* মশক ও আম্মাপারা কার্ড */
-    .practice-card {
+    .m-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-right: 4px solid var(--emerald);
@@ -243,12 +264,12 @@
       margin-bottom: 10px;
       cursor: pointer;
     }
-    .practice-card.active {
+    .m-card.active {
       background: var(--emerald-soft);
       border-color: var(--gold);
       border-right-width: 5px;
     }
-    .card-top {
+    .m-meta {
       display: flex;
       justify-content: space-between;
       font-size: 12px;
@@ -256,7 +277,7 @@
       font-weight: 600;
       margin-bottom: 6px;
     }
-    .card-ar {
+    .m-ar {
       font-family: 'Amiri Quran', serif;
       font-size: var(--ar-size);
       line-height: 2.15;
@@ -264,7 +285,7 @@
       direction: rtl;
       margin: 4px 0;
     }
-    .card-bn {
+    .m-bn {
       display: none;
       margin-top: 8px;
       padding-top: 8px;
@@ -273,48 +294,88 @@
       color: var(--sub);
       line-height: 1.6;
     }
-    body.show-meaning .card-bn { display: block; }
+    body.show-meaning .m-bn { display: block; }
 
-    /* কায়েদা মশক গ্রিড */
+    /* কায়েদা গ্রিড */
     .qaida-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
       gap: 10px;
     }
-    .qaida-tile {
+    .qaida-box {
       background: var(--surface);
       border: 1.5px solid var(--line);
-      border-radius: 15px;
+      border-radius: 16px;
       padding: 12px 8px;
       text-align: center;
       cursor: pointer;
     }
-    .qaida-tile.active {
+    .qaida-box.active {
       border-color: var(--gold);
       background: var(--emerald-soft);
     }
-    .qaida-ar {
+    .qaida-glyph {
       font-family: 'Amiri Quran', serif;
       font-size: var(--ar-size);
       line-height: 1.65;
       display: block;
-      margin-bottom: 4px;
     }
-    .qaida-lbl {
+    .qaida-title {
       font-size: 12.5px;
       font-weight: 700;
       color: var(--emerald);
       display: block;
+      margin-top: 4px;
     }
-    body.dark .qaida-lbl { color: #e8c55a; }
-    .qaida-tip {
+    body.dark .qaida-title { color: #e8c55a; }
+    .qaida-note {
       font-size: 11px;
       color: var(--sub);
       display: block;
       margin-top: 2px;
     }
 
-    /* ফিক্সড বটম প্লেয়ার */
+    /* জরুরি মাসআলা ও দোয়া কার্ড (কায়েদার মতো সাজানো) */
+    .info-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .info-head {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--emerald);
+      margin-bottom: 8px;
+    }
+    body.dark .info-head { color: #e8c55a; }
+    .info-ar {
+      font-family: 'Amiri Quran', serif;
+      font-size: calc(var(--ar-size) - 3px);
+      line-height: 2.1;
+      text-align: right;
+      direction: rtl;
+      background: var(--gold-soft);
+      padding: 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+    .info-line {
+      font-size: 13.5px;
+      line-height: 1.65;
+      margin-top: 6px;
+    }
+    .info-fazilat {
+      font-size: 12.5px;
+      color: var(--sub);
+      background: var(--emerald-soft);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+
+    /* বটম প্লেয়ার */
     .dock {
       position: fixed;
       left: 0;
@@ -326,10 +387,7 @@
       padding: 8px 14px;
       z-index: 90;
     }
-    .dock-inner {
-      max-width: 760px;
-      margin: 0 auto;
-    }
+    .dock-inner { max-width: 780px; margin: 0 auto; }
     .dock-meta {
       display: flex;
       justify-content: space-between;
@@ -345,7 +403,7 @@
       margin-top: 6px;
     }
 
-    /* প্রিমিয়াম মডাল */
+    /* ফ্রি ও প্রিমিয়াম ডেমো মডাল */
     .modal {
       display: none;
       position: fixed;
@@ -361,7 +419,7 @@
       color: var(--text);
       border: 2px solid var(--gold);
       border-radius: 20px;
-      max-width: 370px;
+      max-width: 380px;
       width: 100%;
       padding: 20px;
       text-align: center;
@@ -388,122 +446,159 @@
     <div class="top-row">
       <div>
         <h1 class="brand-title">নূরুল মশক</h1>
-        <p class="brand-sub" id="subCaption">কোরআন • কায়েদা • আম্মাপারা</p>
+        <p class="brand-sub" id="topSub">কোরআন • মশক • আম্মাপারা • কায়েদা • মাসআলা ও দোয়া</p>
       </div>
       <div class="group">
         <button class="chip" id="resumeBtn" style="display:none; background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.3);">📌 শেষ পড়া</button>
-        <button class="pill-gold" id="openPremium">👑 প্রিমিয়াম</button>
+        <button class="pill-gold" id="openDemoModal">👑 ফ্রি / প্রিমিয়াম</button>
       </div>
     </div>
   </div>
 
   <div class="wrap">
-    <div class="section-grid">
-      <div class="sec-card active" id="secQuran" onclick="switchSection('quran')">
-        <span class="sec-icon">📖</span>
-        <span class="sec-name">কোরআন</span>
-        <span class="sec-hint">৩০ পারা ও ১১৪ সূরা</span>
+    <!-- প্রথম পৃষ্ঠা (হোম) -->
+    <div class="home-grid" id="homeScreen">
+      <div class="home-card" onclick="openPage('quran_general')">
+        <span class="home-icon">📖</span>
+        <span class="home-name">কোরআন শরীফ</span>
+        <span class="home-desc">হাফেজি পাতা • রুকু, মঞ্জিল ও সিজদা</span>
       </div>
-      <div class="sec-card" id="secQaida" onclick="switchSection('qaida')">
-        <span class="sec-icon">🕌</span>
-        <span class="sec-name">কায়েদা</span>
-        <span class="sec-hint">হরফ ও তাজবিদ মশক</span>
+      <div class="home-card" onclick="openPage('quran_mashq')">
+        <span class="home-icon">🎯</span>
+        <span class="home-name">কোরআন শরীফ মশক</span>
+        <span class="home-desc">রিপিট, বিরতি, অনুবাদ ও ভয়েস</span>
       </div>
-      <div class="sec-card" id="secAmma" onclick="switchSection('amma')">
-        <span class="sec-icon">✨</span>
-        <span class="sec-name">আম্মাপারা</span>
-        <span class="sec-hint">৩০তম পারা মশক</span>
+      <div class="home-card" onclick="openPage('amma')">
+        <span class="home-icon">✨</span>
+        <span class="home-name">আম্মাপারা</span>
+        <span class="home-desc">৩০তম পারা • মশক ও তিলাওয়াত</span>
       </div>
-    </div>
-
-    <div class="toolbar">
-      <div class="flex-line" id="quranNavRow">
-        <div class="group">
-          <select id="qType">
-            <option value="juz">পারা (১–৩০)</option>
-            <option value="surah">সূরা (১–১১৪)</option>
-          </select>
-          <select id="qTarget"></select>
-        </div>
-        <div class="group">
-          <button class="chip" id="btnMinus">A-</button>
-          <button class="chip" id="btnPlus">A+</button>
-          <button class="chip" id="btnDark">🌙</button>
-        </div>
+      <div class="home-card" onclick="openPage('qaida')">
+        <span class="home-icon">🕌</span>
+        <span class="home-name">কায়েদা</span>
+        <span class="home-desc">হরফ, হরকত, তানভিন ও মশক</span>
       </div>
-
-      <div class="flex-line" id="qaidaNavRow" style="display:none;">
-        <select id="qaidaLessonSelect"></select>
-        <div class="group">
-          <button class="chip" id="qMinus">A-</button>
-          <button class="chip" id="qPlus">A+</button>
-          <button class="chip" id="qDark">🌙</button>
-        </div>
-      </div>
-
-      <div class="flex-line" id="modeRow">
-        <div class="group" id="modeToggleGroup">
-          <button class="chip active" id="btnGeneralMode">সাধারণ পাতা</button>
-          <button class="chip" id="btnMashqMode">মশক মোড</button>
-        </div>
-
-        <div class="group mashq-tools">
-          <select id="reciterSel">
-            <option value="Husary_128kbps">হুসরি (ফ্রি)</option>
-            <option value="Alafasy_128kbps">আফাসি (ফ্রি)</option>
-            <option value="Minshawy_Murattal_128kbps">🔒 মিনশাওয়ি</option>
-            <option value="Abdul_Basit_Murattal_64kbps">🔒 আব্দুল বাসিত</option>
-          </select>
-          <select id="repeatSel">
-            <option value="1">১x</option>
-            <option value="3">৩x মশক</option>
-            <option value="5">৫x হিফজ</option>
-          </select>
-          <button class="chip" id="btnMeaning">অনুবাদ</button>
-          <button class="chip" id="btnPause">৩ সে. বিরতি</button>
-          <button class="chip" id="btnSlow">0.75x</button>
-        </div>
+      <div class="home-card wide" onclick="openPage('masala_dua')">
+        <span class="home-icon">🤲</span>
+        <span class="home-name">জরুরি মাসআলা ও সকাল-সন্ধ্যার দোয়া</span>
+        <span class="home-desc">আরবি, অর্থ ও ফজিলত (কায়েদার মতো আলাদা অধ্যায়)</span>
       </div>
     </div>
 
-    <div id="contentArea"></div>
+    <!-- ভেতরের পৃষ্ঠা -->
+    <div id="innerScreen" style="display:none;">
+      <div class="inner-top">
+        <button class="chip active" onclick="goHome()">🏠 প্রথম পৃষ্ঠা</button>
+        <span id="demoBadge" style="font-size:12px; font-weight:700; color:var(--emerald);"></span>
+      </div>
+
+      <div class="toolbar" id="studyToolbar">
+        <div class="flex-line" id="quranSelectorRow">
+          <div class="group">
+            <select id="qNavMode">
+              <option value="juz">পারা (১–৩০)</option>
+              <option value="surah">সূরা (১–১১৪)</option>
+            </select>
+            <select id="qNavTarget"></select>
+          </div>
+          <div class="group">
+            <button class="chip" id="fMinus">A-</button>
+            <button class="chip" id="fPlus">A+</button>
+            <button class="chip" id="dToggle">🌙</button>
+          </div>
+        </div>
+
+        <div class="flex-line" id="qaidaSelectorRow" style="display:none;">
+          <select id="qaidaTopicSelect"></select>
+          <div class="group">
+            <button class="chip" id="qfMinus">A-</button>
+            <button class="chip" id="qfPlus">A+</button>
+            <button class="chip" id="qdToggle">🌙</button>
+          </div>
+        </div>
+
+        <div class="flex-line mashq-tools" id="mashqBar">
+          <div class="group">
+            <select id="reciterBox">
+              <option value="Husary_128kbps">হুসরি (ফ্রি)</option>
+              <option value="Alafasy_128kbps">আফাসি (ফ্রি)</option>
+              <option value="Minshawy_Murattal_128kbps">🔒 মিনশাওয়ি</option>
+              <option value="Abdul_Basit_Murattal_64kbps">🔒 আব্দুল বাসিত</option>
+            </select>
+            <select id="loopBox">
+              <option value="1">১x</option>
+              <option value="3">৩x মশক</option>
+              <option value="5">৫x হিফজ</option>
+            </select>
+            <button class="chip" id="meaningBtn">অনুবাদ</button>
+            <button class="chip" id="pauseBtn">৩ সে. বিরতি</button>
+            <button class="chip" id="slowBtn">0.75x</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar" id="infoTopicToolbar" style="display:none;">
+        <div class="flex-line">
+          <select id="infoCategorySelect">
+            <option value="morning_dua">সকালের দোয়া (অর্থ ও ফজিলত)</option>
+            <option value="evening_dua">সন্ধ্যার দোয়া (অর্থ ও ফজিলত)</option>
+            <option value="masala">জরুরি মাসআলা (অর্থ ও ফজিলত)</option>
+          </select>
+          <div class="group">
+            <button class="chip" id="ifMinus">A-</button>
+            <button class="chip" id="ifPlus">A+</button>
+            <button class="chip" id="idToggle">🌙</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="viewContainer"></div>
+    </div>
   </div>
 
-  <div class="dock">
+  <div class="dock" id="audioDock" style="display:none;">
     <div class="dock-inner">
       <div class="dock-meta">
-        <span id="dockStatus">যেকোনো আয়াত বা সবক ট্যাপ করুন</span>
-        <span id="dockLoop"></span>
+        <span id="dockInfo">ট্যাপ করে শুনুন</span>
+        <span id="dockCounter"></span>
       </div>
-      <audio id="mainAudio" controls></audio>
-      <div class="dock-voice mashq-tools" id="voiceDock">
-        <button class="chip" id="btnRec">🎙️ ভয়েস রেকর্ড</button>
-        <audio id="recAudio" controls style="height:28px; flex:1;"></audio>
+      <audio id="playerEl" controls></audio>
+      <div class="dock-voice mashq-tools" id="voiceBar">
+        <button class="chip" id="recBtn">🎙️ ভয়েস রেকর্ড</button>
+        <audio id="voiceEl" controls style="height:28px; flex:1;"></audio>
       </div>
     </div>
   </div>
 
-  <div class="modal" id="premModal">
+  <!-- ফ্রি ও প্রিমিয়াম ডেমো সুইচ মডাল -->
+  <div class="modal" id="demoModal">
     <div class="modal-box">
-      <h3 style="margin:0 0 6px;">👑 নূরুল মশক প্রিমিয়াম</h3>
+      <h3 style="margin:0 0 6px;">👑 ফ্রি ও প্রিমিয়াম ডেমো</h3>
       <p style="font-size:13px; color:var(--sub); margin:0 0 12px;">
-        কায়েদা, আম্মাপারা ও কোরআনের সম্পূর্ণ মশক ফিচার আনলক করুন
+        টেস্ট করার জন্য ফ্রি মোড বা প্রিমিয়াম মোড চালু করে দেখুন
       </p>
-      <div class="plan-box" onclick="activateTestPlan('মাসিক ৫০ টাকা')">
+      <div class="plan-box" onclick="setDemoStatus(false)">
         <div style="text-align:left;">
-          <strong>মাসিক সাবস্ক্রিপশন</strong><br>
-          <small style="color:var(--sub);">৩০ দিন পূর্ণ সুবিধা</small>
+          <strong>ফ্রি ভার্সন মোড</strong><br>
+          <small style="color:var(--sub);">সাধারণ পাতা ও বেসিক মশক চেক</small>
         </div>
-        <strong>৳৫০ / মাস</strong>
+        <strong>ফ্রি</strong>
       </div>
-      <div class="plan-box best" onclick="activateTestPlan('বাৎসরিক ৫০০ টাকা')">
+      <div class="plan-box best" onclick="setDemoStatus(true)">
         <div style="text-align:left;">
-          <strong>বাৎসরিক সাবস্ক্রিপশন</strong><br>
-          <small style="color:var(--sub);">৩৬৫ দিন (১০০ টাকা সাশ্রয়)</small>
+          <strong>মাসিক প্রিমিয়াম ডেমো</strong><br>
+          <small style="color:var(--sub);">সব কারী, বিরতি ও ভয়েস রেকর্ড আনলক</small>
         </div>
-        <strong>৳৫০০ / বছর</strong>
+        <strong>৳৫০/মাস</strong>
       </div>
-      <button id="closePrem" style="border:none; background:none; color:var(--sub); margin-top:8px; cursor:pointer;">বন্ধ করুন</button>
+      <div class="plan-box" onclick="setDemoStatus(true)">
+        <div style="text-align:left;">
+          <strong>বাৎসরিক প্রিমিয়াম ডেমো</strong><br>
+          <small style="color:var(--sub);">৩৬৫ দিন পূর্ণ মশক সুবিধা</small>
+        </div>
+        <strong>৳৫০০/বছর</strong>
+      </div>
+      <button id="closeDemoModal" style="border:none; background:none; color:var(--sub); margin-top:8px; cursor:pointer;">বন্ধ করুন</button>
     </div>
   </div>
 
@@ -511,441 +606,511 @@
   <script>
     const qData = window.OFFLINE_QURAN_DATA || null;
 
-    const QAIDA_LESSONS = [
+    // হাফেজি কোরআনের কিছু পরিচিত মঞ্জিল ও সিজদা আয়াতের রেফারেন্স
+    const MANZIL_STARTS = { "1:1": 1, "5:1": 2, "10:1": 3, "17:1": 4, "26:1": 5, "37:1": 6, "50:1": 7 };
+    const SAJDAH_AYAHS = new Set(["7:206", "13:15", "16:50", "17:109", "19:58", "22:18", "22:77", "25:60", "27:26", "32:15", "38:24", "41:37", "53:62", "84:21", "96:19"]);
+
+    // কায়েদার সবক (ভুল কোরআনের আয়াতের অডিও ব্যবহার না করে আলাদা সিস্টেম)
+    const QAIDA_TOPICS = [
       {
         title: "১. আরবি হরফ (মুফরাদাত)",
         items: [
-          { ar: "ا", bn: "আলিফ", tip: "খালি মুখ থেকে", audio: "https://everyayah.com/data/Husary_128kbps/002001.mp3" },
-          { ar: "ب", bn: "বা", tip: "দুই ঠোঁট মিলিয়ে", audio: "https://everyayah.com/data/Husary_128kbps/002002.mp3" },
-          { ar: "ت", bn: "তা", tip: "জিহ্বার আগা উপরের দাঁতের গোড়ায়", audio: "https://everyayah.com/data/Husary_128kbps/002003.mp3" },
-          { ar: "ث", bn: "ছা", tip: "জিহ্বার আগা সামনের দাঁতের আগায়", audio: "https://everyayah.com/data/Husary_128kbps/002004.mp3" },
-          { ar: "ج", bn: "জীম", tip: "জিহ্বার মাঝখান তালুর সাথে", audio: "https://everyayah.com/data/Husary_128kbps/002005.mp3" },
-          { ar: "ح", bn: "হা", tip: "হালকের মাঝখান থেকে", audio: "https://everyayah.com/data/Husary_128kbps/002006.mp3" },
-          { ar: "خ", bn: "খ", tip: "হালকের শুরু থেকে মোটা করে", audio: "https://everyayah.com/data/Husary_128kbps/002007.mp3" },
-          { ar: "د", bn: "দাল", tip: "জিহ্বার আগা উপরের দাঁতের গোড়ায়", audio: "https://everyayah.com/data/Husary_128kbps/002008.mp3" },
-          { ar: "ذ", bn: "যাল", tip: "নরম করে সামনের দাঁতের আগায়", audio: "https://everyayah.com/data/Husary_128kbps/002009.mp3" },
-          { ar: "ر", bn: "র", tip: "যবর/পেশে মোটা, যেরে পাতলা", audio: "https://everyayah.com/data/Husary_128kbps/002010.mp3" },
-          { ar: "ز", bn: "যা", tip: "শিস দিয়ে উচ্চারণ", audio: "https://everyayah.com/data/Husary_128kbps/002011.mp3" },
-          { ar: "س", bn: "সীন", tip: "পাতলা শিস দিয়ে", audio: "https://everyayah.com/data/Husary_128kbps/002012.mp3" },
-          { ar: "ش", bn: "শীন", tip: "জিহ্বার মাঝখান থেকে ছড়িয়ে", audio: "https://everyayah.com/data/Husary_128kbps/002013.mp3" },
-          { ar: "ص", bn: "ছোয়াদ", tip: "সর্বদা মোটা করে", audio: "https://everyayah.com/data/Husary_128kbps/002014.mp3" },
-          { ar: "ض", bn: "দ্বোয়াদ", tip: "জিহ্বার কিনারা উপরের দাঁতের সাথে", audio: "https://everyayah.com/data/Husary_128kbps/002015.mp3" },
-          { ar: "ط", bn: "ত্বোয়া", tip: "সর্বদা মোটা ও কলকলাহসহ", audio: "https://everyayah.com/data/Husary_128kbps/002016.mp3" },
-          { ar: "ظ", bn: "যোয়া", tip: "মোটা করে সামনের দাঁতের আগায়", audio: "https://everyayah.com/data/Husary_128kbps/002017.mp3" },
-          { ar: "ع", bn: "আইন", tip: "হালকের মাঝখান চেপে", audio: "https://everyayah.com/data/Husary_128kbps/002018.mp3" },
-          { ar: "غ", bn: "গাইন", tip: "হালকের শুরু থেকে গড়গড় করে", audio: "https://everyayah.com/data/Husary_128kbps/002019.mp3" },
-          { ar: "ف", bn: "ফা", tip: "উপরের দাঁতের আগা নিচের ঠোঁটের পেটে", audio: "https://everyayah.com/data/Husary_128kbps/002020.mp3" },
-          { ar: "ق", bn: "ক্বাফ", tip: "জিহ্বার গোড়া তালুর সাথে লাগিয়ে মোটা", audio: "https://everyayah.com/data/Husary_128kbps/002021.mp3" },
-          { ar: "ك", bn: "কাফ", tip: "ক্বাফের সামান্য আগে পাতলা করে", audio: "https://everyayah.com/data/Husary_128kbps/002022.mp3" },
-          { ar: "ل", bn: "লাম", tip: "জিহ্বার সামনের কিনারা তালুতে", audio: "https://everyayah.com/data/Husary_128kbps/002023.mp3" },
-          { ar: "م", bn: "মীম", tip: "দুই ঠোঁটের শুকনো অংশ মিলিয়ে", audio: "https://everyayah.com/data/Husary_128kbps/002024.mp3" },
-          { ar: "ن", bn: "নূন", tip: "জিহ্বার আগা তালুতে ও নাকের বাঁশি", audio: "https://everyayah.com/data/Husary_128kbps/002025.mp3" },
-          { ar: "و", bn: "ওয়াও", tip: "দুই ঠোঁট গোল করে", audio: "https://everyayah.com/data/Husary_128kbps/002026.mp3" },
-          { ar: "ه", bn: "হা", tip: "হালকের শেষ থেকে", audio: "https://everyayah.com/data/Husary_128kbps/002027.mp3" },
-          { ar: "ي", bn: "ইয়া", tip: "জিহ্বার মাঝখান থেকে", audio: "https://everyayah.com/data/Husary_128kbps/002028.mp3" }
+          { ar: "ا", bn: "আলিফ", tip: "খালি মুখ থেকে" },
+          { ar: "ب", bn: "বা", tip: "দুই ঠোঁট মিলিয়ে" },
+          { ar: "ت", bn: "তা", tip: "জিহ্বার আগা উপরের দাঁতের গোড়ায়" },
+          { ar: "ث", bn: "ছা", tip: "জিহ্বার আগা সামনের দাঁতের আগায়" },
+          { ar: "ج", bn: "জীম", tip: "জিহ্বার মাঝখান তালুর সাথে" },
+          { ar: "ح", bn: "হা", tip: "হালকের মাঝখান থেকে" },
+          { ar: "خ", bn: "খ", tip: "হালকের শুরু থেকে মোটা করে" },
+          { ar: "د", bn: "দাল", tip: "জিহ্বার আগা উপরের দাঁতের গোড়ায়" },
+          { ar: "ذ", bn: "যাল", tip: "নরম করে সামনের দাঁতের আগায়" },
+          { ar: "ر", bn: "র", tip: "যবর/পেশে মোটা, যেরে পাতলা" },
+          { ar: "ز", bn: "যা", tip: "শিস দিয়ে উচ্চারণ" },
+          { ar: "س", bn: "সীন", tip: "পাতলা শিস দিয়ে" },
+          { ar: "ش", bn: "শীন", tip: "জিহ্বার মাঝখান থেকে ছড়িয়ে" },
+          { ar: "ص", bn: "ছোয়াদ", tip: "সর্বদা মোটা করে" },
+          { ar: "ض", bn: "দ্বোয়াদ", tip: "জিহ্বার কিনারা উপরের দাঁতের সাথে" },
+          { ar: "ط", bn: "ত্বোয়া", tip: "সর্বদা মোটা ও কলকলাহসহ" },
+          { ar: "ظ", bn: "যোয়া", tip: "মোটা করে সামনের দাঁতের আগায়" },
+          { ar: "ع", bn: "আইন", tip: "হালকের মাঝখান চেপে" },
+          { ar: "غ", bn: "গাইন", tip: "হালকের শুরু থেকে গড়গড় করে" },
+          { ar: "ف", bn: "ফা", tip: "উপরের দাঁতের আগা নিচের ঠোঁটের পেটে" },
+          { ar: "ق", bn: "ক্বাফ", tip: "জিহ্বার গোড়া তালুর সাথে লাগিয়ে মোটা" },
+          { ar: "ك", bn: "কাফ", tip: "ক্বাফের সামান্য আগে পাতলা করে" },
+          { ar: "ل", bn: "লাম", tip: "জিহ্বার সামনের কিনারা তালুতে" },
+          { ar: "م", bn: "মীম", tip: "দুই ঠোঁটের শুকনো অংশ মিলিয়ে" },
+          { ar: "ن", bn: "নূন", tip: "জিহ্বার আগা তালুতে ও নাকের বাঁশি" },
+          { ar: "و", bn: "ওয়াও", tip: "দুই ঠোঁট গোল করে" },
+          { ar: "ه", bn: "হা", tip: "হালকের শেষ থেকে" },
+          { ar: "ي", bn: "ইয়া", tip: "জিহ্বার মাঝখান থেকে" }
         ]
       },
       {
         title: "২. হরকত (যবর, যের, পেশ)",
         items: [
-          { ar: "بَ بِ بُ", bn: "বা, বি, বু", tip: "টানা যাবে না", audio: "https://everyayah.com/data/Husary_128kbps/001002.mp3" },
-          { ar: "تَ تِ تُ", bn: "তা, তি, তু", tip: "দ্রুত ও স্পষ্ট", audio: "https://everyayah.com/data/Husary_128kbps/001003.mp3" },
-          { ar: "رَ رِ رُ", bn: "র, রি, রু", tip: "যবর/পেশে মোটা", audio: "https://everyayah.com/data/Husary_128kbps/001004.mp3" },
-          { ar: "قَ قِ قُ", bn: "ক্ব, ক্বি, ক্বু", tip: "মোটা হরফ", audio: "https://everyayah.com/data/Husary_128kbps/001005.mp3" },
-          { ar: "مَ مِ مُ", bn: "মা, মি, মু", tip: "স্বাভাবিক ঠোঁট", audio: "https://everyayah.com/data/Husary_128kbps/001006.mp3" },
-          { ar: "نَ نِ نُ", bn: "না, নি, নু", tip: "পরিষ্কার উচ্চারণ", audio: "https://everyayah.com/data/Husary_128kbps/001007.mp3" }
+          { ar: "بَ بِ بُ", bn: "বা, বি, বু", tip: "টানা যাবে না" },
+          { ar: "تَ تِ تُ", bn: "তা, তি, তু", tip: "দ্রুত ও স্পষ্ট" },
+          { ar: "رَ رِ رُ", bn: "র, রি, রু", tip: "যবর/পেশে মোটা" },
+          { ar: "قَ قِ قُ", bn: "ক্ব, ক্বি, ক্বু", tip: "মোটা হরফ" },
+          { ar: "مَ مِ مُ", bn: "মা, মি, মু", tip: "স্বাভাবিক ঠোঁট" },
+          { ar: "نَ نِ نُ", bn: "না, নি, নু", tip: "পরিষ্কার উচ্চারণ" }
         ]
       },
       {
-        title: "৩. তানভিন (দুই যবর, দুই যের, দুই পেশ)",
+        title: "৩. তানভিন, জজম ও তাশদিদ",
         items: [
-          { ar: "بً بِّ بٌ", bn: "বান, বিন, বুন", tip: "নূন সাকিনের আওয়াজ", audio: "https://everyayah.com/data/Husary_128kbps/002002.mp3" },
-          { ar: "تً تِّ تٌ", bn: "তান, তিন, তুন", tip: "টানা যাবে না", audio: "https://everyayah.com/data/Husary_128kbps/002003.mp3" },
-          { ar: "مً مِّ مُنْ", bn: "মান, মিন, মুন", tip: "স্পষ্ট উচ্চারণ", audio: "https://everyayah.com/data/Husary_128kbps/002024.mp3" },
-          { ar: "لً لِّ لٌ", bn: "লান, লিন, লুন", tip: "পাতলা উচ্চারণ", audio: "https://everyayah.com/data/Husary_128kbps/002023.mp3" }
-        ]
-      },
-      {
-        title: "৪. জজম ও কলকলাহ",
-        items: [
-          { ar: "قَدْ", bn: "ক্বাদ", tip: "কলকলাহ (ধাক্কা)", audio: "https://everyayah.com/data/Husary_128kbps/112001.mp3" },
-          { ar: "لَمْ", bn: "লাম", tip: "মীম সাকিন স্পষ্ট", audio: "https://everyayah.com/data/Husary_128kbps/112002.mp3" },
-          { ar: "مِنْ", bn: "মিন", tip: "নূন সাকিন স্পষ্ট", audio: "https://everyayah.com/data/Husary_128kbps/112003.mp3" },
-          { ar: "اِقْرَأْ", bn: "ইক্বরা", tip: "ক্বাফ মোটা ও কলকলাহ", audio: "https://everyayah.com/data/Husary_128kbps/096001.mp3" }
-        ]
-      },
-      {
-        title: "৫. তাশদিদ ও গুন্নাহ",
-        items: [
-          { ar: "اِنَّ", bn: "ইন্না", tip: "নূন তাশদিদে ১ আলিফ গুন্নাহ", audio: "https://everyayah.com/data/Husary_128kbps/111001.mp3" },
-          { ar: "عَمَّ", bn: "আম্মা", tip: "মীম তাশদিদে ১ আলিফ গুন্নাহ", audio: "https://everyayah.com/data/Husary_128kbps/078001.mp3" },
-          { ar: "رَبِّ", bn: "রব্বি", tip: "বা তাশদিদ দৃঢ়ভাবে", audio: "https://everyayah.com/data/Husary_128kbps/001002.mp3" },
-          { ar: "قُلْ هُوَ اللَّهُ اَحَدٌ", bn: "ক্বুল হুওয়াল্লা-হু আহাদ", tip: "তাশদিদ ও ওয়াকফ মশক", audio: "https://everyayah.com/data/Husary_128kbps/112001.mp3" }
+          { ar: "بً بِّ بٌ", bn: "বান, বিন, বুন", tip: "তানভিন মশক" },
+          { ar: "قَدْ", bn: "ক্বাদ", tip: "কলকলাহ (ধাক্কা)" },
+          { ar: "اِنَّ", bn: "ইন্না", tip: "নূন তাশদিদে ১ আলিফ গুন্নাহ" },
+          { ar: "عَمَّ", bn: "আম্মা", tip: "মীম তাশদিদে ১ আলিফ গুন্নাহ" }
         ]
       }
     ];
 
-    const contentArea = document.getElementById("contentArea");
-    const qType = document.getElementById("qType");
-    const qTarget = document.getElementById("qTarget");
-    const qaidaLessonSelect = document.getElementById("qaidaLessonSelect");
-    const mainAudio = document.getElementById("mainAudio");
-    const dockStatus = document.getElementById("dockStatus");
-    const dockLoop = document.getElementById("dockLoop");
-    const reciterSel = document.getElementById("reciterSel");
-    const repeatSel = document.getElementById("repeatSel");
-    const btnMeaning = document.getElementById("btnMeaning");
-    const btnPause = document.getElementById("btnPause");
-    const btnSlow = document.getElementById("btnSlow");
-    const btnGeneralMode = document.getElementById("btnGeneralMode");
-    const btnMashqMode = document.getElementById("btnMashqMode");
-    const modeToggleGroup = document.getElementById("modeToggleGroup");
-    const premModal = document.getElementById("premModal");
-    const resumeBtn = document.getElementById("resumeBtn");
-    const btnRec = document.getElementById("btnRec");
-    const recAudio = document.getElementById("recAudio");
+    const INFO_DATA = {
+      morning_dua: [
+        {
+          title: "সকালের দোয়া (সায়্যিদুল ইস্তিগফার)",
+          ar: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+          meaning: "অর্থ: হে আল্লাহ! আপনি আমার রব, আপনি ছাড়া কোনো সত্য ইলাহ নেই। আপনি আমাকে সৃষ্টি করেছেন এবং আমি আপনার বান্দা। সাধ্যমতো আমি আপনার অঙ্গীকার ও প্রতিশ্রুতির ওপর অটল রয়েছি। আমি যা করেছি তার অনিষ্ট থেকে আপনার আশ্রয় চাই। আমার প্রতি আপনার দেওয়া নেয়ামত স্বীকার করছি এবং আমার গুনাহও স্বীকার করছি। অতএব আমাকে ক্ষমা করুন; কেননা আপনি ছাড়া গুনাহ ক্ষমা করার আর কেউ নেই।",
+          fazilat: "ফজিলত: যে ব্যক্তি দৃঢ় বিশ্বাসের সাথে সকালে এটি পাঠ করবে এবং ওই দিন সন্ধ্যা হওয়ার আগেই মারা যাবে, সে জান্নাতি হবে (সহিহ বুখারি)।",
+          audio: "https://everyayah.com/data/Husary_128kbps/002286.mp3"
+        },
+        {
+          title: "সকাল-সন্ধ্যার সংক্ষিপ্ত দোয়া",
+          ar: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
+          meaning: "অর্থ: আমি আল্লাহকে রব হিসেবে, ইসলামকে দ্বীন হিসেবে এবং মুহাম্মদ (সা.)-কে নবী হিসেবে সন্তুষ্টচিত্তে মেনে নিয়েছি।",
+          fazilat: "ফজিলত: যে ব্যক্তি সকালে ও সন্ধ্যায় তিনবার এটি বলবে, কিয়ামতের দিন তাকে সন্তুষ্ট করা আল্লাহর ওপর দায়িত্ব হয়ে যাবে (সুনান আত-তিরমিজি/আবু দাউদ)।",
+          audio: "https://everyayah.com/data/Husary_128kbps/003008.mp3"
+        }
+      ],
+      evening_dua: [
+        {
+          title: "সন্ধ্যার দোয়া",
+          ar: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+          meaning: "অর্থ: আমরা সন্ধ্যায় উপনীত হয়েছি এবং আল্লাহর রাজত্বও সন্ধ্যায় উপনীত হয়েছে। যাবতীয় প্রশংসা আল্লাহর জন্য। আল্লাহ ছাড়া কোনো সত্য ইলাহ নেই, তিনি একক, তাঁর কোনো শরিক নেই।",
+          fazilat: "ফজিলত: সন্ধ্যায় এই দোয়ার মাধ্যমে দিনের শেষ প্রহরে আল্লাহর কাছে কল্যাণ ও নিরাপত্তা চাওয়া হয়।",
+          audio: "https://everyayah.com/data/Husary_128kbps/002255.mp3"
+        }
+      ],
+      masala: [
+        {
+          title: "তিলাওয়াতের সিজদার জরুরি মাসআলা",
+          ar: "وَاسْجُدْ وَاقْتَرِبْ",
+          meaning: "মাসআলা: কোরআন শরীফে সিজদার আয়াত তিলাওয়াত করলে বা শুনলে তিলাওয়াতে সিজদা ওয়াজিব হয় (হানাফি মাজহাব অনুযায়ী)। অজু অবস্থায় কিবলামুখী হয়ে একটি সিজদা করতে হয়।",
+          fazilat: "ফজিলত: সিজদার মাধ্যমে বান্দা আল্লাহর সবচেয়ে নিকটবর্তী হয় এবং তিলাওয়াতের আদব পূর্ণ হয়।",
+          audio: "https://everyayah.com/data/Husary_128kbps/096019.mp3"
+        },
+        {
+          title: "সূরার শুরুতে বিসমিল্লাহ পাঠের নিয়ম",
+          ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+          meaning: "মাসআলা: সূরা আত-তাওবাহ (সূরা ৯) ছাড়া প্রতিটি সূরার শুরুতে বিসমিল্লাহ আলাদাভাবে পাঠ করা সুন্নত ও আদব। মাঝে থেকে শুরু করলে শুরুতে বিসমিল্লাহ পড়া উত্তম।",
+          fazilat: "ফজিলত: আল্লাহর নামে শুরু করলে কাজে ও তিলাওয়াতে বরকত হয়।",
+          audio: "https://everyayah.com/data/Husary_128kbps/001001.mp3"
+        }
+      ]
+    };
 
-    let section = "quran"; // 'quran' | 'qaida' | 'amma'
-    let mashqMode = false;
+    const homeScreen = document.getElementById("homeScreen");
+    const innerScreen = document.getElementById("innerScreen");
+    const viewContainer = document.getElementById("viewContainer");
+    const audioDock = document.getElementById("audioDock");
+    const voiceBar = document.getElementById("voiceBar");
+    const qNavMode = document.getElementById("qNavMode");
+    const qNavTarget = document.getElementById("qNavTarget");
+    const qaidaTopicSelect = document.getElementById("qaidaTopicSelect");
+    const infoCategorySelect = document.getElementById("infoCategorySelect");
+    const playerEl = document.getElementById("playerEl");
+    const dockInfo = document.getElementById("dockInfo");
+    const dockCounter = document.getElementById("dockCounter");
+    const reciterBox = document.getElementById("reciterBox");
+    const loopBox = document.getElementById("loopBox");
+    const meaningBtn = document.getElementById("meaningBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const slowBtn = document.getElementById("slowBtn");
+    const demoModal = document.getElementById("demoModal");
+    const demoBadge = document.getElementById("demoBadge");
+    const resumeBtn = document.getElementById("resumeBtn");
+    const recBtn = document.getElementById("recBtn");
+    const voiceEl = document.getElementById("voiceEl");
+
+    let currentPage = "home"; // 'home' | 'quran_general' | 'quran_mashq' | 'amma' | 'qaida' | 'masala_dua'
+    let isPremiumDemo = localStorage.getItem("nm_prem_demo") === "true";
     let meaningOn = false;
     let pauseOn = false;
     let slowOn = false;
-    let isPremium = localStorage.getItem("nm_premium") === "true";
-    let arFont = Number(localStorage.getItem("nm_ar_size") || 30);
+    let fontSize = Number(localStorage.getItem("nm_font") || 30);
 
-    let items = [];
-    let pages = [];
-    let pageIdx = 0;
-    let curIdx = -1;
-    let loopCount = 0;
-    let timer = null;
-    let recorder = null;
-    let chunks = [];
-    let recording = false;
-    let touchX = 0;
+    let listItems = [];
+    let pageChunks = [];
+    let curChunk = 0;
+    let curAyahIdx = -1;
+    let repeatDone = 0;
+    let pauseTimer = null;
+    let mediaRec = null;
+    let recChunks = [];
+    let isRec = false;
+    let swipeStart = 0;
 
-    document.documentElement.style.setProperty("--ar-size", arFont + "px");
-    if (localStorage.getItem("nm_dark") === "true") document.body.classList.add("dark");
+    document.documentElement.style.setProperty("--ar-size", fontSize + "px");
+    if (localStorage.getItem("nm_dark_mode") === "true") document.body.classList.add("dark");
 
-    function syncPremium() {
-      if (isPremium) {
-        document.getElementById("openPremium").textContent = "👑 প্রিমিয়াম সক্রিয়";
-        reciterSel.options[2].textContent = "মিনশাওয়ি (আনলকড)";
-        reciterSel.options[3].textContent = "আব্দুল বাসিত (আনলকড)";
-      }
+    function updateDemoBadge() {
+      demoBadge.textContent = isPremiumDemo ? "👑 প্রিমিয়াম ডেমো সক্রিয়" : "🆓 ফ্রি মোড সক্রিয়";
+      reciterBox.options[2].textContent = isPremiumDemo ? "মিনশাওয়ি (আনলকড)" : "🔒 মিনশাওয়ি";
+      reciterBox.options[3].textContent = isPremiumDemo ? "আব্দুল বাসিত (আনলকড)" : "🔒 আব্দুল বাসিত";
     }
 
-    function fillQuranTargets() {
-      qTarget.innerHTML = "";
-      if (qType.value === "juz") {
-        for (let i = 1; i <= 30; i++) {
-          const o = document.createElement("option");
-          o.value = i;
-          o.textContent = `পারা ${i}`;
-          qTarget.appendChild(o);
+    window.setDemoStatus = function(active) {
+      isPremiumDemo = active;
+      localStorage.setItem("nm_prem_demo", String(active));
+      updateDemoBadge();
+      demoModal.style.display = "none";
+      alert(active ? "প্রিমিয়াম ডেমো চালু হয়েছে!" : "ফ্রি মোড চালু হয়েছে!");
+    };
+
+    function populateQuranTargets() {
+      qNavTarget.innerHTML = "";
+      if (qNavMode.value === "juz") {
+        for (let j = 1; j <= 30; j++) {
+          const opt = document.createElement("option");
+          opt.value = j;
+          opt.textContent = `পারা ${j}`;
+          qNavTarget.appendChild(opt);
         }
       } else if (qData && qData.surah) {
         for (let s = 1; s <= 114; s++) {
           const info = qData.surah[String(s)];
-          const o = document.createElement("option");
-          o.value = s;
-          o.textContent = `${s}. ${info ? info.name : "সূরা " + s}`;
-          qTarget.appendChild(o);
+          const opt = document.createElement("option");
+          opt.value = s;
+          opt.textContent = `${s}. ${info ? info.name : "সূরা " + s}`;
+          qNavTarget.appendChild(opt);
         }
       }
     }
 
-    function fillQaidaLessons() {
-      qaidaLessonSelect.innerHTML = "";
-      QAIDA_LESSONS.forEach((l, idx) => {
-        const o = document.createElement("option");
-        o.value = idx;
-        o.textContent = l.title;
-        qaidaLessonSelect.appendChild(o);
+    function populateQaidaTopics() {
+      qaidaTopicSelect.innerHTML = "";
+      QAIDA_TOPICS.forEach((t, i) => {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = t.title;
+        qaidaTopicSelect.appendChild(opt);
       });
     }
 
-    function pad3(n) {
-      return String(n).padStart(3, "0");
-    }
+    function pad3(n) { return String(n).padStart(3, "0"); }
 
-    function applyMashqVisualState() {
-      const effectiveMashq = section === "qaida" || section === "amma" || mashqMode;
-      document.body.classList.toggle("mashq-active", effectiveMashq);
-    }
+    window.goHome = function() {
+      clearTimeout(pauseTimer);
+      playerEl.pause();
+      currentPage = "home";
+      homeScreen.style.display = "grid";
+      innerScreen.style.display = "none";
+      audioDock.style.display = "none";
+      document.body.classList.remove("mashq-active");
+      document.getElementById("topSub").textContent = "কোরআন • মশক • আম্মাপারা • কায়েদা • মাসআলা ও দোয়া";
+    };
 
-    window.switchSection = function(sec) {
-      section = sec;
-      document.getElementById("secQuran").classList.toggle("active", sec === "quran");
-      document.getElementById("secQaida").classList.toggle("active", sec === "qaida");
-      document.getElementById("secAmma").classList.toggle("active", sec === "amma");
+    window.openPage = function(pageName, resumeData = null) {
+      clearTimeout(pauseTimer);
+      currentPage = pageName;
+      homeScreen.style.display = "none";
+      innerScreen.style.display = "block";
 
-      document.getElementById("quranNavRow").style.display = sec === "quran" ? "flex" : "none";
-      document.getElementById("qaidaNavRow").style.display = sec === "qaida" ? "flex" : "none";
-      modeToggleGroup.style.display = sec === "quran" ? "flex" : "none";
+      const isQuranFlow = pageName === "quran_general" || pageName === "quran_mashq" || pageName === "amma";
+      const isQaidaFlow = pageName === "qaida";
+      const isInfoFlow = pageName === "masala_dua";
+      const hasMashqTools = pageName === "quran_mashq" || pageName === "amma";
 
-      applyMashqVisualState();
+      document.getElementById("studyToolbar").style.display = isInfoFlow ? "none" : "block";
+      document.getElementById("infoTopicToolbar").style.display = isInfoFlow ? "block" : "none";
+      document.getElementById("quranSelectorRow").style.display = pageName === "quran_general" || pageName === "quran_mashq" ? "flex" : "none";
+      document.getElementById("qaidaSelectorRow").style.display = isQaidaFlow ? "flex" : "none";
 
-      if (sec === "qaida") {
-        document.getElementById("subCaption").textContent = "কায়েদা মশক • রিপিট, বিরতি ও ভয়েস অনুশীলন";
-        renderQaida();
-      } else if (sec === "amma") {
-        document.getElementById("subCaption").textContent = "আম্মাপারা মশক • ৩০তম পারা রিপিট ও বিরতি";
-        loadQuranList(qData ? (qData.juz["30"] || []) : [], false, 30, 0, true);
-      } else {
-        document.getElementById("subCaption").textContent = mashqMode
-          ? "কোরআন মশক • রিপিট, বিরতি ও ভয়েস অনুশীলন"
-          : "কোরআন সাধারণ পাতা • শুধুমাত্র আরবি তিলাওয়াত";
-        const list = qData
-          ? (qType.value === "juz"
-              ? (qData.juz[qTarget.value] || [])
-              : ((qData.surah[qTarget.value] && qData.surah[qTarget.value].ayahs) || []))
+      document.body.classList.toggle("mashq-active", hasMashqTools);
+      audioDock.style.display = isInfoFlow ? "none" : "block";
+      voiceBar.style.display = hasMashqTools ? "flex" : "none";
+
+      if (pageName === "quran_general") {
+        document.getElementById("topSub").textContent = "কোরআন শরীফ • হাফেজি পাতা (শুধু আরবি)";
+        const arr = qData
+          ? (qNavMode.value === "juz"
+              ? (qData.juz[qNavTarget.value] || [])
+              : ((qData.surah[qNavTarget.value] && qData.surah[qNavTarget.value].ayahs) || []))
           : [];
-        loadQuranList(list, qType.value === "surah", Number(qTarget.value), 0, mashqMode);
+        setupQuranList(arr, qNavMode.value === "surah", Number(qNavTarget.value), false, resumeData ? resumeData.pageChunk : 0);
+      } else if (pageName === "quran_mashq") {
+        document.getElementById("topSub").textContent = "কোরআন শরীফ মশক • রিপিট, বিরতি ও ভয়েস";
+        const arr = qData
+          ? (qNavMode.value === "juz"
+              ? (qData.juz[qNavTarget.value] || [])
+              : ((qData.surah[qNavTarget.value] && qData.surah[qNavTarget.value].ayahs) || []))
+          : [];
+        setupQuranList(arr, qNavMode.value === "surah", Number(qNavTarget.value), true, 0);
+      } else if (pageName === "amma") {
+        document.getElementById("topSub").textContent = "আম্মাপারা (৩০তম পারা) • মশক অনুশীলন";
+        setupQuranList(qData ? (qData.juz["30"] || []) : [], false, 30, true, 0);
+      } else if (pageName === "qaida") {
+        document.getElementById("topSub").textContent = "কায়েদা • হরফ ও সবক অনুশীলন";
+        renderQaidaList();
+      } else if (pageName === "masala_dua") {
+        document.getElementById("topSub").textContent = "জরুরি মাসআলা ও সকাল-সন্ধ্যার দোয়া";
+        renderInfoList();
+      }
+
+      if (resumeData && typeof resumeData.ayahIdx === "number" && isQuranFlow) {
+        setTimeout(() => playQuranAyah(resumeData.ayahIdx), 200);
       }
     };
 
-    function setMashqView(enable) {
-      mashqMode = enable;
-      btnGeneralMode.classList.toggle("active", !mashqMode);
-      btnMashqMode.classList.toggle("active", mashqMode);
-      switchSection("quran");
-    }
-
-    function loadQuranList(list, isSurah, numVal, startPage = 0, cardMode = false) {
-      clearTimeout(timer);
-      curIdx = -1;
-      items = list;
-      pages = [];
-      for (let i = 0; i < items.length; i += 12) {
-        pages.push(items.slice(i, i + 12));
+    function setupQuranList(arr, isSurah, numVal, cardMode, startChunk = 0) {
+      curAyahIdx = -1;
+      listItems = arr;
+      pageChunks = [];
+      for (let i = 0; i < listItems.length; i += 14) {
+        pageChunks.push(listItems.slice(i, i + 14));
       }
-      if (!pages.length) pages = [[]];
-      pageIdx = Math.max(0, Math.min(startPage, pages.length - 1));
+      if (!pageChunks.length) pageChunks = [[]];
+      curChunk = Math.max(0, Math.min(startChunk, pageChunks.length - 1));
 
       if (!cardMode) {
-        renderMushaf(isSurah, numVal);
+        renderHafiziPage(isSurah, numVal);
       } else {
-        renderCards(isSurah, numVal);
+        renderMashqCards(isSurah, numVal);
       }
     }
 
-    function renderMushaf(isSurah, numVal) {
-      const pageItems = pages[pageIdx] || [];
-      const first = pageItems[0];
-      const headLeft = first ? `${first.surahName} • পারা ${first.juz}` : "";
-      const showBism = isSurah && numVal !== 9 && numVal !== 1 && pageIdx === 0 && qData && qData.bismillah;
+    function renderHafiziPage(isSurah, numVal) {
+      const chunk = pageChunks[curChunk] || [];
+      const first = chunk[0];
+      const topLeft = first ? `${first.surahName} • পারা ${first.juz}` : "";
+      const showBism = isSurah && numVal !== 9 && numVal !== 1 && curChunk === 0 && qData && qData.bismillah;
 
-      let html = "";
-      pageItems.forEach((it) => {
-        const gIdx = items.indexOf(it);
-        html += `<span class="ayah-inline" id="sp-${gIdx}" onclick="tapQuranAyah(${gIdx})">${it.ar}<span class="num-circle">${it.ayah}</span></span> `;
+      let bodyHtml = "";
+      chunk.forEach((it) => {
+        const gIdx = listItems.indexOf(it);
+        const key = `${it.surah}:${it.ayah}`;
+        const manzilNo = MANZIL_STARTS[key];
+        const isSajdah = SAJDAH_AYAHS.has(key);
+
+        if (manzilNo) {
+          bodyHtml += `<span class="mark-badge">মঞ্জিল ${manzilNo}</span>`;
+        }
+        if (it.ayah === 1 && it.ayah !== undefined && (it.ayah % 10 === 1)) {
+          bodyHtml += `<span class="mark-badge">ع রুকু</span>`;
+        }
+        bodyHtml += `
+          <span class="verse-span" id="vsp-${gIdx}" onclick="startQuranFrom(${gIdx})">
+            ${it.ar}<span class="mark-badge">${it.ayah}</span>${isSajdah ? `<span class="sajdah-tag">সিজদা</span>` : ""}
+          </span> 
+        `;
       });
 
-      contentArea.innerHTML = `
-        <div class="mushaf-sheet" id="sheetBox">
-          <div class="sheet-head">
-            <span>${headLeft}</span>
-            <span>পৃষ্ঠা ${pageIdx + 1} / ${pages.length}</span>
-          </div>
-          ${showBism ? `<div class="bismillah-box">${qData.bismillah}</div>` : ""}
-          <div class="mushaf-body">${html || "ডেটা লোড হচ্ছে..."}</div>
-          <div class="sheet-foot">
-            <button class="chip" id="pPrev" ${pageIdx === 0 ? "disabled" : ""}>◀ পূর্বের পাতা</button>
-            <input type="range" id="pRange" min="0" max="${Math.max(0, pages.length - 1)}" value="${pageIdx}">
-            <button class="chip" id="pNext" ${pageIdx >= pages.length - 1 ? "disabled" : ""}>পরের পাতা ▶</button>
+      viewContainer.innerHTML = `
+        <div class="hafizi-frame" id="hafiziBox">
+          <div class="hafizi-inner">
+            <div class="hafizi-header">
+              <span>${topLeft}</span>
+              <span>পৃষ্ঠা ${curChunk + 1} / ${pageChunks.length}</span>
+            </div>
+            ${showBism ? `<div class="bismillah-standalone" onclick="playStandaloneBismillah()">${qData.bismillah}</div>` : ""}
+            <div class="hafizi-verses">${bodyHtml || "অফলাইন ডেটা পাওয়া যায়নি।"}</div>
+            <div class="hafizi-footer">
+              <button class="chip" id="hPrev" ${curChunk === 0 ? "disabled" : ""}>◀ আগের পাতা</button>
+              <input type="range" id="hSlider" min="0" max="${Math.max(0, pageChunks.length - 1)}" value="${curChunk}">
+              <button class="chip" id="hNext" ${curChunk >= pageChunks.length - 1 ? "disabled" : ""}>পরের পাতা ▶</button>
+            </div>
           </div>
         </div>
       `;
 
-      document.getElementById("pPrev")?.addEventListener("click", () => {
-        if (pageIdx > 0) { pageIdx--; renderMushaf(isSurah, numVal); scrollTo(0, 0); }
+      document.getElementById("hPrev")?.addEventListener("click", () => {
+        if (curChunk > 0) { curChunk--; renderHafiziPage(isSurah, numVal); scrollTo(0, 0); }
       });
-      document.getElementById("pNext")?.addEventListener("click", () => {
-        if (pageIdx < pages.length - 1) { pageIdx++; renderMushaf(isSurah, numVal); scrollTo(0, 0); }
+      document.getElementById("hNext")?.addEventListener("click", () => {
+        if (curChunk < pageChunks.length - 1) { curChunk++; renderHafiziPage(isSurah, numVal); scrollTo(0, 0); }
       });
-      document.getElementById("pRange")?.addEventListener("input", (e) => {
-        pageIdx = Number(e.target.value);
-        renderMushaf(isSurah, numVal);
+      document.getElementById("hSlider")?.addEventListener("input", (e) => {
+        curChunk = Number(e.target.value);
+        renderHafiziPage(isSurah, numVal);
       });
 
-      const box = document.getElementById("sheetBox");
-      box?.addEventListener("touchstart", (e) => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+      const box = document.getElementById("hafiziBox");
+      box?.addEventListener("touchstart", (e) => { swipeStart = e.changedTouches[0].screenX; }, { passive: true });
       box?.addEventListener("touchend", (e) => {
-        const dx = e.changedTouches[0].screenX - touchX;
-        if (dx > 65 && pageIdx > 0) { pageIdx--; renderMushaf(isSurah, numVal); }
-        else if (dx < -65 && pageIdx < pages.length - 1) { pageIdx++; renderMushaf(isSurah, numVal); }
+        const dx = e.changedTouches[0].screenX - swipeStart;
+        if (dx > 65 && curChunk > 0) { curChunk--; renderHafiziPage(isSurah, numVal); }
+        else if (dx < -65 && curChunk < pageChunks.length - 1) { curChunk++; renderHafiziPage(isSurah, numVal); }
       }, { passive: true });
     }
 
-    function renderCards(isSurah, numVal) {
-      contentArea.innerHTML = "";
+    function renderMashqCards(isSurah, numVal) {
+      viewContainer.innerHTML = "";
       if (isSurah && numVal !== 9 && numVal !== 1 && qData && qData.bismillah) {
-        const b = document.createElement("div");
-        b.className = "bismillah-box";
-        b.textContent = qData.bismillah;
-        contentArea.appendChild(b);
+        const bDiv = document.createElement("div");
+        bDiv.className = "bismillah-standalone";
+        bDiv.textContent = qData.bismillah;
+        bDiv.onclick = playStandaloneBismillah;
+        viewContainer.appendChild(bDiv);
       }
 
-      items.forEach((it, idx) => {
+      listItems.forEach((it, idx) => {
         const card = document.createElement("div");
-        card.className = "practice-card";
-        card.id = `cd-${idx}`;
+        card.className = "m-card";
+        card.id = `mcd-${idx}`;
         card.innerHTML = `
-          <div class="card-top">
+          <div class="m-meta">
             <span>${it.surahName} • পারা ${it.juz}</span>
             <span>সূরা ${it.surah} : আয়াত ${it.ayah} 🔊</span>
           </div>
-          <div class="card-ar">${it.ar}</div>
-          <div class="card-bn">${it.bn}</div>
+          <div class="m-ar">${it.ar}</div>
+          <div class="m-bn">${it.bn}</div>
         `;
-        card.addEventListener("click", () => tapQuranAyah(idx));
-        contentArea.appendChild(card);
+        card.addEventListener("click", () => startQuranFrom(idx));
+        viewContainer.appendChild(card);
       });
     }
 
-    function renderQaida() {
-      clearTimeout(timer);
-      const lesson = QAIDA_LESSONS[Number(qaidaLessonSelect.value) || 0];
-      items = lesson.items;
-      let html = `<div class="qaida-grid">`;
-      items.forEach((it, i) => {
-        html += `
-          <div class="qaida-tile" id="qt-${i}" onclick="tapQaidaItem(${i})">
-            <span class="qaida-ar">${it.ar}</span>
-            <span class="qaida-lbl">${it.bn}</span>
-            <span class="qaida-tip">${it.tip}</span>
-          </div>
-        `;
-      });
-      html += `</div>`;
-      contentArea.innerHTML = html;
-    }
-
-    window.tapQaidaItem = function(i) {
-      loopCount = 0;
-      playQaidaItem(i);
+    window.playStandaloneBismillah = function() {
+      const rec = currentPage === "quran_mashq" || currentPage === "amma" ? reciterBox.value : "Husary_128kbps";
+      dockInfo.textContent = "বিসমিল্লাহির রাহমানির রাহিম";
+      dockCounter.textContent = "";
+      playerEl.src = `https://everyayah.com/data/${rec}/001001.mp3`;
+      playerEl.playbackRate = ((currentPage === "quran_mashq" || currentPage === "amma") && slowOn) ? 0.75 : 1.0;
+      playerEl.play().catch(() => {});
     };
 
-    function playQaidaItem(i) {
-      clearTimeout(timer);
-      if (i < 0 || i >= items.length) return;
-      curIdx = i;
-      const it = items[i];
-      const maxLoop = Number(repeatSel.value);
-
-      document.querySelectorAll(".qaida-tile").forEach((el, idx) => el.classList.toggle("active", idx === i));
-      dockStatus.textContent = `কায়েদা মশক: ${it.bn}`;
-      dockLoop.textContent = maxLoop > 1 ? `মশক ${loopCount + 1}/${maxLoop}` : "";
-      mainAudio.src = it.audio;
-      mainAudio.playbackRate = slowOn ? 0.75 : 1.0;
-      mainAudio.play().catch(() => {});
-
-      mainAudio.onended = () => {
-        const afterQaida = () => {
-          if (loopCount + 1 < maxLoop) {
-            loopCount++;
-            playQaidaItem(curIdx);
-          } else if (curIdx + 1 < items.length) {
-            loopCount = 0;
-            playQaidaItem(curIdx + 1);
-          } else {
-            dockLoop.textContent = "সম্পন্ন";
-          }
-        };
-
-        if (pauseOn) {
-          dockStatus.textContent = "নিজে উচ্চারণ করুন (৩ সে.)...";
-          timer = setTimeout(afterQaida, 3000);
-        } else {
-          afterQaida();
-        }
-      };
-    }
-
-    window.tapQuranAyah = function(idx) {
-      loopCount = 0;
+    window.startQuranFrom = function(idx) {
+      repeatDone = 0;
       playQuranAyah(idx);
     };
 
     function playQuranAyah(idx) {
-      clearTimeout(timer);
-      if (idx < 0 || idx >= items.length) return;
-      const prev = curIdx >= 0 ? items[curIdx] : null;
-      curIdx = idx;
-      const it = items[idx];
+      clearTimeout(pauseTimer);
+      if (idx < 0 || idx >= listItems.length) return;
+      const prevAyah = curAyahIdx >= 0 ? listItems[curAyahIdx] : null;
+      curAyahIdx = idx;
+      const it = listItems[idx];
 
-      const isCardFlow = section === "amma" || mashqMode;
-      const pOfAyah = Math.floor(idx / 12);
-      if (!isCardFlow && pOfAyah !== pageIdx) {
-        pageIdx = pOfAyah;
-        renderMushaf(qType.value === "surah", Number(qTarget.value));
+      const isCardMode = currentPage === "quran_mashq" || currentPage === "amma";
+      const targetChunk = Math.floor(idx / 14);
+      if (!isCardMode && targetChunk !== curChunk) {
+        curChunk = targetChunk;
+        renderHafiziPage(qNavMode.value === "surah", Number(qNavTarget.value));
       }
 
-      localStorage.setItem("nm_last_read", JSON.stringify({
-        section,
-        qType: qType.value,
-        qTarget: qTarget.value,
-        idx,
-        pageIdx: pOfAyah,
+      localStorage.setItem("nm_last_save", JSON.stringify({
+        page: currentPage,
+        qNavMode: qNavMode.value,
+        qNavTarget: qNavTarget.value,
+        ayahIdx: idx,
+        pageChunk: targetChunk,
         label: `${it.surahName} (${it.surah}:${it.ayah})`
       }));
-      refreshResume();
+      refreshResumeBtn();
 
-      document.querySelectorAll(".practice-card").forEach((el, i) => el.classList.toggle("active", i === idx));
-      document.querySelectorAll(".ayah-inline").forEach((el) => el.classList.toggle("active", el.id === `sp-${idx}`));
+      document.querySelectorAll(".m-card").forEach((el, i) => el.classList.toggle("active", i === idx));
+      document.querySelectorAll(".verse-span").forEach((el) => el.classList.toggle("active", el.id === `vsp-${idx}`));
 
-      const activeEl = document.getElementById(`cd-${idx}`) || document.getElementById(`sp-${idx}`);
-      activeEl?.scrollIntoView({ behavior: "smooth", block: "center" });
+      const activeNode = document.getElementById(`mcd-${idx}`) || document.getElementById(`vsp-${idx}`);
+      activeNode?.scrollIntoView({ behavior: "smooth", block: "center" });
 
-      const reciter = isCardFlow ? reciterSel.value : "Husary_128kbps";
-      const maxLoop = isCardFlow ? Number(repeatSel.value) : 1;
+      const rec = isCardMode ? reciterBox.value : "Husary_128kbps";
+      const maxRepeat = isCardMode ? Number(loopBox.value) : 1;
 
-      if (prev && prev.surah !== it.surah && it.surah !== 9 && loopCount === 0) {
-        dockStatus.textContent = `নতুন সূরা (${it.surahName}) • বিসমিল্লাহ`;
-        mainAudio.src = `https://everyayah.com/data/${reciter}/001001.mp3`;
-        mainAudio.playbackRate = (isCardFlow && slowOn) ? 0.75 : 1.0;
-        mainAudio.play().catch(() => {});
-        mainAudio.onended = () => runQuranSound(it, reciter, maxLoop, isCardFlow);
+      // সূরা শেষ হয়ে নতুন সূরা শুরু হলে (সূরা ৯ আত-তাওবাহ ছাড়া) আলাদা বিসমিল্লাহ প্লেব্যাক
+      if (prevAyah && prevAyah.surah !== it.surah && it.surah !== 9 && repeatDone === 0) {
+        dockInfo.textContent = `নতুন সূরা (${it.surahName}) • বিসমিল্লাহ`;
+        playerEl.src = `https://everyayah.com/data/${rec}/001001.mp3`;
+        playerEl.playbackRate = (isCardMode && slowOn) ? 0.75 : 1.0;
+        playerEl.play().catch(() => {});
+        playerEl.onended = () => runActualAyah(it, rec, maxRepeat, isCardMode);
         return;
       }
 
-      runQuranSound(it, reciter, maxLoop, isCardFlow);
+      runActualAyah(it, rec, maxRepeat, isCardMode);
     }
 
-    function runQuranSound(it, reciter, maxLoop, isCardFlow) {
-      mainAudio.src = `https://everyayah.com/data/${reciter}/${pad3(it.surah)}${pad3(it.ayah)}.mp3`;
-      mainAudio.playbackRate = (isCardFlow && slowOn) ? 0.75 : 1.0;
-      dockStatus.textContent = `${it.surahName} • আয়াত ${it.ayah}`;
-      dockLoop.textContent = maxLoop > 1 ? `মশক ${loopCount + 1}/${maxLoop}` : "";
-      mainAudio.play().catch(() => {
-        dockStatus.textContent = "অডিও শুনতে ইন্টারনেট চালু করুন";
+    function runActualAyah(it, rec, maxRepeat, isCardMode) {
+      playerEl.src = `https://everyayah.com/data/${rec}/${pad3(it.surah)}${pad3(it.ayah)}.mp3`;
+      playerEl.playbackRate = (isCardMode && slowOn) ? 0.75 : 1.0;
+      dockInfo.textContent = `${it.surahName} • আয়াত ${it.ayah}`;
+      dockCounter.textContent = maxRepeat > 1 ? `মশক ${repeatDone + 1}/${maxRepeat}` : "";
+      playerEl.play().catch(() => {
+        dockInfo.textContent = "অডিও শুনতে ইন্টারনেট চালু করুন";
       });
 
-      mainAudio.onended = () => {
-        const nextAction = () => {
-          if (loopCount + 1 < maxLoop) {
-            loopCount++;
-            playQuranAyah(curIdx);
-          } else if (curIdx + 1 < items.length) {
-            loopCount = 0;
-            playQuranAyah(curIdx + 1);
+      playerEl.onended = () => {
+        const afterAyah = () => {
+          if (repeatDone + 1 < maxRepeat) {
+            repeatDone++;
+            playQuranAyah(curAyahIdx);
+          } else if (curAyahIdx + 1 < listItems.length) {
+            repeatDone = 0;
+            playQuranAyah(curAyahIdx + 1);
           } else {
-            dockLoop.textContent = "সম্পন্ন";
+            dockCounter.textContent = "সম্পন্ন";
           }
         };
 
-        if (isCardFlow && pauseOn) {
-          dockStatus.textContent = "আপনি নিজে পড়ুন (৩ সেকেন্ড)...";
-          timer = setTimeout(nextAction, 3000);
+        if (isCardMode && pauseOn) {
+          dockInfo.textContent = "আপনি নিজে পড়ুন (৩ সে.)...";
+          pauseTimer = setTimeout(afterAyah, 3000);
         } else {
-          nextAction();
+          afterAyah();
         }
       };
     }
 
-    function refreshResume() {
-      const raw = localStorage.getItem("nm_last_read");
+    function renderQaidaList() {
+      const topic = QAIDA_TOPICS[Number(qaidaTopicSelect.value) || 0];
+      dockInfo.textContent = `${topic.title} — ট্যাপ করে মশক করুন`;
+      dockCounter.textContent = "";
+      playerEl.removeAttribute("src");
+
+      let html = `<div class="qaida-grid">`;
+      topic.items.forEach((it, idx) => {
+        html += `
+          <div class="qaida-box" id="qbox-${idx}" onclick="selectQaida(${idx})">
+            <span class="qaida-glyph">${it.ar}</span>
+            <span class="qaida-title">${it.bn}</span>
+            <span class="qaida-note">${it.tip}</span>
+          </div>
+        `;
+      });
+      html += `</div>`;
+      viewContainer.innerHTML = html;
+    }
+
+    window.selectQaida = function(idx) {
+      const topic = QAIDA_TOPICS[Number(qaidaTopicSelect.value) || 0];
+      const it = topic.items[idx];
+      if (!it) return;
+      document.querySelectorAll(".qaida-box").forEach((el, i) => el.classList.toggle("active", i === idx));
+      dockInfo.textContent = `${it.bn} (${it.tip})`;
+      dockCounter.textContent = "কায়েদা সবক";
+    };
+
+    function renderInfoList() {
+      const cat = infoCategorySelect.value;
+      const rows = INFO_DATA[cat] || [];
+      let html = "";
+      rows.forEach((r) => {
+        html += `
+          <div class="info-card">
+            <div class="info-head">${r.title}</div>
+            <div class="info-ar">${r.ar}</div>
+            <div class="info-line">${r.meaning}</div>
+            <div class="info-fazilat">${r.fazilat}</div>
+          </div>
+        `;
+      });
+      viewContainer.innerHTML = html;
+    }
+
+    function refreshResumeBtn() {
+      const raw = localStorage.getItem("nm_last_save");
       if (!raw) return;
       const obj = JSON.parse(raw);
       resumeBtn.style.display = "inline-block";
@@ -953,106 +1118,91 @@
     }
 
     resumeBtn.addEventListener("click", () => {
-      const raw = localStorage.getItem("nm_last_read");
+      const raw = localStorage.getItem("nm_last_save");
       if (!raw) return;
       const obj = JSON.parse(raw);
-      if (obj.qType) { qType.value = obj.qType; fillQuranTargets(); }
-      if (obj.qTarget) qTarget.value = obj.qTarget;
-      switchSection(obj.section || "quran");
-      setTimeout(() => playQuranAyah(obj.idx || 0), 200);
+      if (obj.qNavMode) { qNavMode.value = obj.qNavMode; populateQuranTargets(); }
+      if (obj.qNavTarget) qNavTarget.value = obj.qNavTarget;
+      openPage(obj.page || "quran_general", obj);
     });
 
-    btnGeneralMode.addEventListener("click", () => setMashqView(false));
-    btnMashqMode.addEventListener("click", () => setMashqView(true));
-
-    btnMeaning.addEventListener("click", () => {
+    meaningBtn.addEventListener("click", () => {
       meaningOn = !meaningOn;
       document.body.classList.toggle("show-meaning", meaningOn);
-      btnMeaning.classList.toggle("active", meaningOn);
+      meaningBtn.classList.toggle("active", meaningOn);
     });
 
-    btnPause.addEventListener("click", () => {
-      if (!isPremium && !pauseOn) { premModal.style.display = "flex"; return; }
+    pauseBtn.addEventListener("click", () => {
+      if (!isPremiumDemo && !pauseOn) { demoModal.style.display = "flex"; return; }
       pauseOn = !pauseOn;
-      btnPause.classList.toggle("active", pauseOn);
+      pauseBtn.classList.toggle("active", pauseOn);
     });
 
-    btnSlow.addEventListener("click", () => {
+    slowBtn.addEventListener("click", () => {
       slowOn = !slowOn;
-      btnSlow.classList.toggle("active", slowOn);
+      slowBtn.classList.toggle("active", slowOn);
     });
 
-    reciterSel.addEventListener("change", () => {
-      if (reciterSel.selectedIndex >= 2 && !isPremium) {
-        reciterSel.selectedIndex = 0;
-        premModal.style.display = "flex";
+    reciterBox.addEventListener("change", () => {
+      if (reciterBox.selectedIndex >= 2 && !isPremiumDemo) {
+        reciterBox.selectedIndex = 0;
+        demoModal.style.display = "flex";
       }
     });
 
-    btnRec.addEventListener("click", async () => {
-      if (!isPremium) { premModal.style.display = "flex"; return; }
-      if (!recording) {
+    recBtn.addEventListener("click", async () => {
+      if (!isPremiumDemo) { demoModal.style.display = "flex"; return; }
+      if (!isRec) {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          recorder = new MediaRecorder(stream);
-          chunks = [];
-          recorder.ondataavailable = (e) => chunks.push(e.data);
-          recorder.onstop = () => {
-            recAudio.src = URL.createObjectURL(new Blob(chunks, { type: "audio/webm" }));
+          mediaRec = new MediaRecorder(stream);
+          recChunks = [];
+          mediaRec.ondataavailable = (e) => recChunks.push(e.data);
+          mediaRec.onstop = () => {
+            voiceEl.src = URL.createObjectURL(new Blob(recChunks, { type: "audio/webm" }));
           };
-          recorder.start();
-          recording = true;
-          btnRec.classList.add("active");
-          btnRec.textContent = "⏹️ থামুন";
-        } catch (e) {
+          mediaRec.start();
+          isRec = true;
+          recBtn.classList.add("active");
+          recBtn.textContent = "⏹️ থামুন";
+        } catch (err) {
           alert("মাইক্রোফোন অনুমতি দিন।");
         }
       } else {
-        recorder.stop();
-        recording = false;
-        btnRec.classList.remove("active");
-        btnRec.textContent = "🎙️ ভয়েস রেকর্ড";
+        mediaRec.stop();
+        isRec = false;
+        recBtn.classList.remove("active");
+        recBtn.textContent = "🎙️ ভয়েস রেকর্ড";
       }
     });
 
-    function changeFont(delta) {
-      arFont = Math.max(20, Math.min(44, arFont + delta));
-      document.documentElement.style.setProperty("--ar-size", arFont + "px");
-      localStorage.setItem("nm_ar_size", arFont);
+    function adjustFont(delta) {
+      fontSize = Math.max(20, Math.min(44, fontSize + delta));
+      document.documentElement.style.setProperty("--ar-size", fontSize + "px");
+      localStorage.setItem("nm_font", fontSize);
     }
 
-    function toggleDark() {
+    function flipDark() {
       document.body.classList.toggle("dark");
-      localStorage.setItem("nm_dark", document.body.classList.contains("dark"));
+      localStorage.setItem("nm_dark_mode", document.body.classList.contains("dark"));
     }
 
-    document.getElementById("btnPlus").addEventListener("click", () => changeFont(2));
-    document.getElementById("btnMinus").addEventListener("click", () => changeFont(-2));
-    document.getElementById("btnDark").addEventListener("click", toggleDark);
-    document.getElementById("qPlus").addEventListener("click", () => changeFont(2));
-    document.getElementById("qMinus").addEventListener("click", () => changeFont(-2));
-    document.getElementById("qDark").addEventListener("click", toggleDark);
+    ["fPlus", "qfPlus", "ifPlus"].forEach((id) => document.getElementById(id).addEventListener("click", () => adjustFont(2)));
+    ["fMinus", "qfMinus", "ifMinus"].forEach((id) => document.getElementById(id).addEventListener("click", () => adjustFont(-2)));
+    ["dToggle", "qdToggle", "idToggle"].forEach((id) => document.getElementById(id).addEventListener("click", flipDark));
 
-    qType.addEventListener("change", () => { fillQuranTargets(); switchSection("quran"); });
-    qTarget.addEventListener("change", () => switchSection("quran"));
-    qaidaLessonSelect.addEventListener("change", renderQaida);
+    qNavMode.addEventListener("change", () => { populateQuranTargets(); openPage(currentPage); });
+    qNavTarget.addEventListener("change", () => openPage(currentPage));
+    qaidaTopicSelect.addEventListener("change", renderQaidaList);
+    infoCategorySelect.addEventListener("change", renderInfoList);
 
-    document.getElementById("openPremium").addEventListener("click", () => (premModal.style.display = "flex"));
-    document.getElementById("closePrem").addEventListener("click", () => (premModal.style.display = "none"));
+    document.getElementById("openDemoModal").addEventListener("click", () => (demoModal.style.display = "flex"));
+    document.getElementById("closeDemoModal").addEventListener("click", () => (demoModal.style.display = "none"));
 
-    window.activateTestPlan = function(plan) {
-      isPremium = true;
-      localStorage.setItem("nm_premium", "true");
-      syncPremium();
-      premModal.style.display = "none";
-      alert(`টেস্ট মোডে "${plan}" চালু হয়েছে!`);
-    };
-
-    syncPremium();
-    fillQuranTargets();
-    fillQaidaLessons();
-    switchSection("quran");
-    refreshResume();
+    updateDemoBadge();
+    populateQuranTargets();
+    populateQaidaTopics();
+    refreshResumeBtn();
   </script>
 </body>
 </html>
