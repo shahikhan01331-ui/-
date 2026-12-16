@@ -10,29 +10,49 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Download Full 30 Juz Offline Quran
+      - name: Download Full 30 Juz & 114 Surah Offline Quran
         run: |
           mkdir -p app/src/main/assets
           curl -s "https://api.alquran.cloud/v1/quran/quran-uthmani" -o ar.json
           curl -s "https://api.alquran.cloud/v1/quran/bn.bengali" -o bn.json
           python3 -c '
           import json
-          with open("ar.json", encoding="utf-8") as f: ar = json.load(f)["data"]["surahs"]
-          with open("bn.json", encoding="utf-8") as f: bn = json.load(f)["data"]["surahs"]
+          with open("ar.json", encoding="utf-8") as f: ar_surahs = json.load(f)["data"]["surahs"]
+          with open("bn.json", encoding="utf-8") as f: bn_surahs = json.load(f)["data"]["surahs"]
+
           juz_map = {str(j): [] for j in range(1, 31)}
-          for s_idx, s in enumerate(ar):
+          surah_map = {}
+
+          for s_idx, s in enumerate(ar_surahs):
+              s_num = s["number"]
+              s_name = s["name"]
+              s_eng = s["englishName"]
+              surah_map[str(s_num)] = {
+                  "number": s_num,
+                  "name": s_name,
+                  "englishName": s_eng,
+                  "ayahs": []
+              }
               for a_idx, a in enumerate(s["ayahs"]):
-                  j_key = str(a["juz"])
-                  juz_map[j_key].append({
-                      "surah": s["number"],
-                      "surahName": s["name"],
+                  item = {
+                      "surah": s_num,
+                      "surahName": s_name,
                       "ayah": a["numberInSurah"],
+                      "juz": a["juz"],
                       "ar": a["text"],
-                      "bn": bn[s_idx]["ayahs"][a_idx]["text"]
-                  })
+                      "bn": bn_surahs[s_idx]["ayahs"][a_idx]["text"]
+                  }
+                  juz_map[str(a["juz"])].append(item)
+                  surah_map[str(s_num)]["ayahs"].append(item)
+
+          payload = {
+              "juz": juz_map,
+              "surah": surah_map,
+              "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
+          }
           with open("app/src/main/assets/quran_data.js", "w", encoding="utf-8") as out:
               out.write("window.OFFLINE_QURAN_DATA = ")
-              json.dump(juz_map, out, ensure_ascii=False, separators=(",", ":"))
+              json.dump(payload, out, ensure_ascii=False, separators=(",", ":"))
               out.write(";")
           '
 
